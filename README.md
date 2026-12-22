@@ -52,15 +52,17 @@ Discover new classes and equipment with the Thorium mod, featuring Bard, Healer,
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS 4 + daisyUI 5
 - **Build Tool**: Vite
-- **Router**: Vue Router 4
+- **Router**: Vue Router 5
 - **State Management**: VueUse
+- **Data Fetching**: [desfetch](https://github.com/yspoof/desfetch)
+- **Service Worker**: [vite-plugin-typed-sw](https://github.com/YSpoof/vite-plugin-typed-sw)
 - **Deployment**: GitHub Pages
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22.22+
 - pnpm (recommended) or npm
 
 ### Installation
@@ -116,15 +118,42 @@ src/
 │   ├── VanillaPage.vue      # Vanilla Terraria builds
 │   ├── CalamityPage.vue     # Calamity mod builds
 │   └── ThoriumPage.vue      # Thorium mod builds
+├── service-worker/      # Offline app shell, cached icons, fresh guide data
 ├── stores/              # State management
 ├── router/              # Vue Router configuration
 └── types.d.ts          # TypeScript type definitions
 
+scripts/
+├── update-guides.js     # Rebuilds the guide data from the wikis
+└── guides/              # Wiki page parser and per-mod configuration
+
 public/
-├── vanilla-assets/      # Vanilla game assets
-├── thorium-assets/      # Thorium mod assets
+├── vanilla.json         # Generated guide data, one file per mod
+├── thorium.json
+├── calamity.json
+├── vanilla-assets/      # Generated item icons, one folder per mod
+├── thorium-assets/
+├── calamity-assets/
 └── mods/               # Mod icons and images
 ```
+
+### Updating the Guides
+
+The guide data and item icons are generated from the "Guide:Class setups" pages of the
+[Terraria](https://terraria.wiki.gg/wiki/Guide:Class_setups),
+[Thorium](https://thoriummod.wiki.gg/wiki/Guide:Class_setups) and
+[Calamity](https://calamitymod.wiki.gg/wiki/Guide:Class_setups) wikis:
+
+```bash
+pnpm update-guides            # all mods
+pnpm update-guides calamity   # one mod: vanilla, thorium or calamity
+```
+
+Icons that were already downloaded are kept: delete `public/<mod>-assets/items/` to fetch
+them again.
+
+The homing and piercing badges are derived from the text of each weapon's wiki page, so a
+weapon whose page does not mention either gets no badge.
 
 ## 🎯 How to Use
 
@@ -145,9 +174,9 @@ Contributions are welcome! Here's how you can help:
 
 ### Adding New Content
 
-- Equipment data is stored in JSON files in the `public` directory
-- To add new builds or equipment, update the corresponding JSON files
-- Assets should be placed in the appropriate mod folder under `public`
+- Equipment data and icons in the `public` directory are generated: do not edit them by hand
+- To pick up new builds or equipment, run `pnpm update-guides`
+- Stage titles, stage icons and class names live in `scripts/guides/mods.js`
 
 ## 📜 License
 

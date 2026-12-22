@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import desfetch from "desfetch";
   import { onMounted, shallowRef, computed, ref } from "vue";
   import type { GameStage } from "@/types";
   import { vanillaGameStage, vanillaPlayerClass } from "@/stores/settings";
@@ -14,19 +15,13 @@
   const baseIconUrl = "/vanilla-assets/";
 
   const loadData = async () => {
-    try {
-      // Load local vanilla.json file
-      const response = await fetch("/vanilla.json");
-      if (!response.ok) {
-        throw new Error(`Failed to load vanilla.json: ${response.statusText}`);
-      }
-      const jsonData = await response.json();
-      data.value = jsonData;
-    } catch (error: any) {
-      alert(error.message || "Failed to load Vanilla data");
-      console.error("Failed to load Vanilla data:", error);
-      throw error;
+    const { data: stages, error } =
+      await desfetch<GameStage[]>("/vanilla.json");
+    if (error) {
+      alert(error.message);
+      throw new Error(error.message);
     }
+    data.value = stages;
   };
 
   const currentGameStage = computed(() => data.value[vanillaGameStage.value]);

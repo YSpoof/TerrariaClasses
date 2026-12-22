@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { ofetch } from "ofetch";
+  import desfetch from "desfetch";
   import { onMounted, shallowRef, computed, ref } from "vue";
   import type { GameStage } from "@/types";
   import { thoriumGameStage, thoriumPlayerClass } from "@/stores/settings";
@@ -15,17 +15,13 @@
   const baseIconUrl = "/thorium-assets/";
 
   const loadData = async () => {
-    try {
-      // Load local thorium.json file
-      const response = await ofetch<GameStage[]>("/thorium.json", {
-        parseResponse: JSON.parse,
-      });
-      data.value = response;
-    } catch (error: any) {
-      alert(error.data || "Failed to load data");
-      console.error("Failed to load data:", error);
-      throw error;
+    const { data: stages, error } =
+      await desfetch<GameStage[]>("/thorium.json");
+    if (error) {
+      alert(error.message);
+      throw new Error(error.message);
     }
+    data.value = stages;
   };
 
   const currentGameStage = computed(() => data.value[thoriumGameStage.value]);

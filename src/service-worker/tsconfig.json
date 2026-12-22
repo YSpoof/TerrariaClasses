@@ -1,0 +1,6 @@
+{
+  "extends": "vite-plugin-typed-sw/tsconfig/service-worker",
+  "compilerOptions": {
+    "tsBuildInfoFile": "../../node_modules/.tmp/tsconfig.sw.tsbuildinfo"
+  }
+}

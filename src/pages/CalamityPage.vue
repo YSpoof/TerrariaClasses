@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { ofetch } from "ofetch";
+  import desfetch from "desfetch";
   import { onMounted, shallowRef, computed, ref } from "vue";
   import type { GameStage } from "@/types";
   import { calamityGameStage, calamityPlayerClass } from "@/stores/settings";
@@ -12,22 +12,16 @@
   const data = ref<GameStage[]>([]);
   const isLoading = shallowRef(true);
 
-  const dataFileUrl =
-    "https://raw.githubusercontent.com/kokasmark/classamity/refs/heads/main/src/data.json";
-
-  const baseIconUrl = "https://kokasmark.github.io/";
+  const baseIconUrl = "/calamity-assets/";
 
   const loadData = async () => {
-    try {
-      const response = await ofetch<GameStage[]>(dataFileUrl, {
-        parseResponse: JSON.parse,
-      });
-      data.value = response;
-    } catch (error: any) {
-      alert(error.data || "Failed to load data");
-      console.error("Failed to load data:", error);
-      throw error;
+    const { data: stages, error } =
+      await desfetch<GameStage[]>("/calamity.json");
+    if (error) {
+      alert(error.message);
+      throw new Error(error.message);
     }
+    data.value = stages;
   };
 
   const currentGameStage = computed(() => data.value[calamityGameStage.value]);

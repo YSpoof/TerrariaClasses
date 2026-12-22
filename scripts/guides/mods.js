@@ -1,0 +1,162 @@
+const stage = (title, slug, color) => ({
+  title,
+  icon: `game-stages/${slug}.webp`,
+  color: `text-${color}-400`,
+});
+
+const calamityStage = { color: "text-red-400" };
+
+export const mods = {
+  vanilla: {
+    host: "terraria.wiki.gg",
+    pages: ["Guide:Class_setups"],
+    layout: "infocard",
+    itemClass: "i",
+    // Collapsible group titles ("Best option") that are rendered like items.
+    groupHeadings: ["/wiki/Minion-summoning_weapons"],
+    classes: {
+      Melee: "melee",
+      Ranged: "ranged",
+      Magic: "magic",
+      Summoning: "summoner",
+      General: "mixed",
+    },
+    categories: [
+      [/ammunition|buff|consumable/, "buffsPotionsAmmo"],
+      [/armor/, "armor"],
+      [/accessories|mounts/, "accessories"],
+      [
+        /weapons|minions|whips|sentries|support tools|hybrid mage summoner/,
+        "weapons",
+      ],
+    ],
+    stages: {
+      "Pre-bosses": stage("Pre-Boss", "pre-boss", "green"),
+      "Pre-Skeletron": stage("Pre-Skeletron", "pre-skeletron", "gray"),
+      "Pre-Wall_of_Flesh": stage(
+        "Pre-Wall of Flesh",
+        "pre-wall-of-flesh",
+        "red",
+      ),
+      "Pre-all_mechanical_bosses": stage(
+        "Pre-Mechanical Boss",
+        "pre-mechanical-boss",
+        "blue",
+      ),
+      "Pre-Plantera": {
+        ...stage("Pre-Plantera", "pre-plantera", "green"),
+        color: "text-green-500",
+      },
+      "Pre-Golem": stage("Pre-Golem", "pre-golem", "orange"),
+      "Pre-Lunatic_Cultist": stage("Pre-Lunar Events", "pre-lunar", "indigo"),
+      "Pre-Moon_Lord": stage("Pre-Moon Lord", "pre-moon-lord", "purple"),
+      Endgame: stage("Endgame", "endgame", "gold"),
+    },
+    assetsDir: "vanilla-assets",
+    output: "vanilla.json",
+  },
+  thorium: {
+    host: "thoriummod.wiki.gg",
+    pages: ["Guide:Class_setups"],
+    layout: "infocard",
+    itemClass: "item-link",
+    classes: {
+      Melee: "melee",
+      Ranged: "ranged",
+      Magic: "magic",
+      Summoner: "summoner",
+      Thrower: "thrower",
+      Healer: "healer",
+      Bard: "bard",
+      Mixed: "mixed",
+    },
+    categories: [
+      [
+        /ammunition|support tools|sentries & banners|buffs/,
+        "buffsPotionsAmmo",
+      ],
+      [/armors/, "armor"],
+      [/accessories/, "accessories"],
+      [/weapons|techniques/, "weapons"],
+    ],
+    stages: {
+      "Pre-Boss": stage("Pre-Boss", "pre-boss", "green"),
+      "Pre-Eater_of_Worlds_/_Brain_of_Cthulhu": stage(
+        "Pre-Eater of Worlds",
+        "pre-eater-of-worlds",
+        "purple",
+      ),
+      "Mid_Pre-Hardmode": stage(
+        "Mid Pre-Hardmode",
+        "mid-pre-hardmode",
+        "yellow",
+      ),
+      "Pre-Skeletron": stage("Pre-Skeletron", "pre-skeletron", "gray"),
+      "Pre-Wall_of_Flesh": stage(
+        "Pre-Wall of Flesh",
+        "pre-wall-of-flesh",
+        "red",
+      ),
+      "Post-Wall_of_Flesh": stage(
+        "Post-Wall of Flesh",
+        "post-wall-of-flesh",
+        "orange",
+      ),
+      "Pre-Mechanical_Bosses": stage(
+        "Pre-Mechanical Boss",
+        "pre-mechanical-boss",
+        "blue",
+      ),
+      "Post-Mechanical_Bosses": stage(
+        "Post-Mechanical Boss",
+        "post-mechanical-boss",
+        "cyan",
+      ),
+      "Pre-Lunar_Invasion": stage("Pre-Lunar Events", "pre-lunar", "indigo"),
+      "Pre-Primordials": stage("Pre-Primordials", "pre-primordials", "pink"),
+      Endgame: stage("Endgame", "endgame", "gold"),
+    },
+    assetsDir: "thorium-assets",
+    output: "thorium.json",
+  },
+  calamity: {
+    host: "calamitymod.wiki.gg",
+    pages: [
+      "Guide:Class_setups/Pre-Hardmode",
+      "Guide:Class_setups/Hardmode",
+      "Guide:Class_setups/Post-Moon_Lord",
+    ],
+    layout: "tabber",
+    itemClass: "i",
+    classes: {
+      Melee: "Melee",
+      Ranged: "Ranged",
+      Magic: "Magic",
+      Summon: "Summoning",
+      Rogue: "Rogue",
+    },
+    stages: {
+      "Pre-Boss": calamityStage,
+      "Pre-Eater_of_Worlds/Brain_of_Cthulhu": calamityStage,
+      "Pre-The_Hive_Mind/The_Perforators": calamityStage,
+      "Pre-Skeletron": calamityStage,
+      "Pre-Wall_of_Flesh": calamityStage,
+      "Pre-Mechanical_Bosses": calamityStage,
+      "Post-Mechanical_Boss_1": calamityStage,
+      "Post-Mechanical_Boss_2": calamityStage,
+      "Pre-Plantera": calamityStage,
+      "Pre-Golem": calamityStage,
+      "Post-Golem": calamityStage,
+      "Pre-Lunar_Events": calamityStage,
+      "Pre-Moon_Lord": calamityStage,
+      "Pre-Providence": calamityStage,
+      "Pre-Polterghast": calamityStage,
+      "Pre-Devourer_of_Gods": calamityStage,
+      "Pre-Yharon": calamityStage,
+      "Pre-Exo_Mechs/Supreme_Witch,_Calamitas": calamityStage,
+      Endgame: calamityStage,
+    },
+    assetsDir: "calamity-assets",
+    output: "calamity.json",
+  },
+};
